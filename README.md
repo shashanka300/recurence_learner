@@ -48,7 +48,7 @@ uv python install 3.12
 uv sync
 ```
 
-The project uses `pyproject.toml` as its dependency and tool configuration. The first `uv sync` creates `uv.lock`; commit that lockfile so subsequent installs resolve the same dependency versions.
+The project uses `pyproject.toml` as its dependency and tool configuration. The repository includes a committed `uv.lock`. When dependencies or platform-specific sources change, regenerate it with `uv lock` and commit the updated lockfile.
 
 Register the project environment as a Jupyter kernel and launch JupyterLab:
 
@@ -64,7 +64,7 @@ uv run python --version
 uv run pytest
 ```
 
-For the RTX 5090 on Windows or Linux, the project config selects the official PyTorch CUDA 12.8 wheel index. On macOS, PyTorch is resolved from the default package index and uses the MPS backend when available. If your driver/platform requires a different PyTorch build, follow the official selector at https://pytorch.org/get-started/locally/ and update the `torch` source configuration in `pyproject.toml` accordingly.
+For the RTX 5090 on Windows or Linux, `pyproject.toml` selects the official PyTorch CUDA 12.8 wheel index. On macOS, PyTorch is resolved from the default package index and can use the MPS backend when available. If your driver/platform requires a different PyTorch build, follow the official selector at https://pytorch.org/get-started/locally/ and update the `torch` source configuration in `pyproject.toml`, then regenerate `uv.lock` with `uv lock`.
 
 Start with `notebooks/phase-00-foundations/`.
 
