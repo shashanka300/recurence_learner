@@ -1,0 +1,23 @@
+[project]
+name = "recurence-learner"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "shashanka300", email = "shashanka300@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "ipykernel>=6.29,<7",
+    "jupyterlab>=4.2,<5",
+    "matplotlib>=3.8,<4",
+    "numpy>=1.26,<3",
+    "pytest>=8,<9",
+]
+
+[project.scripts]
+recurence-learner = "recurence_learner:main"
+
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14.0"]
+build-backend = "uv_build"
