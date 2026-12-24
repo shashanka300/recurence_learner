@@ -10,6 +10,10 @@ Thank you for contributing to **Recurrent Intelligence: From First Principles**.
 - Keep experiments reproducible and distinguish verified facts from hypotheses.
 - Treat this as a Dory-inspired educational implementation, not an exact reproduction of Dory2 unless the relevant architecture and training details are publicly specified and reproduced.
 
+## Development environment
+
+Use `uv` as the single source of truth for the Python version and dependencies. The repository pins Python 3.12 in `.python-version`. Add or remove dependencies with `uv add` and `uv remove`; do not maintain a separate requirements file. Keep `pyproject.toml` and `uv.lock` in sync. Run project commands through `uv run` and install the environment with `uv sync`.
+
 ## Contribution workflow
 
 1. Open an issue describing the proposed change, question, or experiment.
