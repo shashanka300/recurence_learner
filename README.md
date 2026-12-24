@@ -8,6 +8,7 @@ The project develops a small decoder-only language model, establishes a transpar
 
 - Build model components explicitly; do not load pretrained weights or delegate the core model to a ready-made implementation.
 - Use PyTorch as the tensor, automatic differentiation, and accelerator runtime.
+- Use **uv** for Python version management, dependency resolution, virtual environments, and reproducible project setup.
 - Explain the mathematics before implementing each component.
 - Pair notebook explanations with executable code, tests, gradient checks, and small experiments.
 - Keep educational notebooks readable and reusable implementation code modular.
@@ -38,25 +39,32 @@ The primary training target is a single NVIDIA RTX 5090 (32 GB VRAM, 64 GB syste
 
 ## Getting started
 
-Use Python 3.11 or 3.12 and create an isolated environment:
+Install **uv** first. Follow the official installation instructions for your operating system: https://docs.astral.sh/uv/getting-started/installation/
+
+From the repository root, install the project's pinned Python version (3.12), resolve dependencies, and create the environment:
 
 ```bash
-python -m venv .venv
-# macOS/Linux
-source .venv/bin/activate
-# Windows PowerShell
-# .venv\\Scripts\\Activate.ps1
-
-python -m pip install --upgrade pip
-pip install -r requirements.txt
+uv python install 3.12
+uv sync
 ```
 
-Install the PyTorch build appropriate for your platform using the official selector at https://pytorch.org/get-started/locally/. Then install the project kernel:
+The project uses `pyproject.toml` as its dependency and tool configuration. The first `uv sync` creates `uv.lock`; commit that lockfile so subsequent installs resolve the same dependency versions.
+
+Register the project environment as a Jupyter kernel and launch JupyterLab:
 
 ```bash
-python -m ipykernel install --user --name recurrent-intelligence --display-name "Python (Recurrent Intelligence)"
-jupyter lab
+uv run python -m ipykernel install --user --name recurrent-intelligence --display-name "Python (Recurrent Intelligence)"
+uv run jupyter lab
 ```
+
+Run Python tools and tests through the managed environment:
+
+```bash
+uv run python --version
+uv run pytest
+```
+
+For the RTX 5090 on Windows or Linux, the project config selects the official PyTorch CUDA 12.8 wheel index. On macOS, PyTorch is resolved from the default package index and uses the MPS backend when available. If your driver/platform requires a different PyTorch build, follow the official selector at https://pytorch.org/get-started/locally/ and update the `torch` source configuration in `pyproject.toml` accordingly.
 
 Start with `notebooks/phase-00-foundations/`.
 
