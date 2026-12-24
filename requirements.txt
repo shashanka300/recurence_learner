@@ -1,0 +1,7 @@
+# Install PyTorch separately using the official selector for the target OS,
+# accelerator, and driver: https://pytorch.org/get-started/locally/
+jupyterlab>=4.2,<5
+ipykernel>=6.29,<7
+numpy>=1.26,<3
+matplotlib>=3.8,<4
+pytest>=8,<9
