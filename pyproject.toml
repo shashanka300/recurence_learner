@@ -1,23 +1,35 @@
 [project]
 name = "recurence-learner"
 version = "0.1.0"
-description = "Add your description here"
+description = "An implementation-first educational project for recurrent language models."
 readme = "README.md"
-authors = [
-    { name = "shashanka300", email = "shashanka300@gmail.com" }
-]
-requires-python = ">=3.12"
+requires-python = ">=3.12,<3.13"
 dependencies = [
     "ipykernel>=6.29,<7",
     "jupyterlab>=4.2,<5",
     "matplotlib>=3.8,<4",
     "numpy>=1.26,<3",
     "pytest>=8,<9",
+    "torch>=2.7,<3",
 ]
-
-[project.scripts]
-recurence-learner = "recurence_learner:main"
 
 [build-system]
 requires = ["uv_build>=0.13.5,<0.14.0"]
 build-backend = "uv_build"
+
+[tool.uv]
+package = true
+
+[tool.uv.build-backend]
+module-name = "recurrent_intelligence"
+module-root = "src"
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu128", marker = "sys_platform == 'win32' or sys_platform == 'linux'" },
+]
